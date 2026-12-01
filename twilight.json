@@ -50,9 +50,9 @@
             "required": true,
             "selected": [
                 {
-                    "label": "عمودي",
-                    "value": "vertical",
-                    "key": "product-card-layout-vertical"
+                    "label": "أفقي",
+                    "value": "horizontal",
+                    "key": "product-card-layout-horizontal"
                 }
             ],
             "options": [
@@ -66,7 +66,9 @@
                     "value": "horizontal",
                     "key": "product-card-layout-horizontal"
                 }
-            ]
+            ],
+            "searchable": true,
+            "multichoice": true
         },
         {
             "id": "product_card_img_ratio",
@@ -473,7 +475,7 @@
             "format": "switch",
             "required": false,
             "value": false,
-            "selected": false
+            "selected": true
         }
     ],
     "components": [
