@@ -44,7 +44,7 @@
             "type": "static",
             "format": "title",
             "label": "Title",
-            "value": "الفخيم",
+            "value": "تقاليد",
             "variant": "h1",
             "icon": "sicon-format-text"
         },
@@ -606,6 +606,163 @@
             "icon": "sicon-format-fill",
             "value": "#faf8f4",
             "required": false
+        },
+        {
+            "id": "font_family_ar",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": "الخط العربي",
+            "description": "الخط المستخدم في كل نصوص المتجر",
+            "labelHTML": "",
+            "icon": "sicon-keyboard_arrow_down",
+            "selected": [
+                {
+                    "label": "Tajawal",
+                    "value": "Tajawal",
+                    "key": "5e19d6b4-f18f-4937-9a9a-939bd38110e9"
+                }
+            ],
+            "options": [
+                {
+                    "label": "Tajawal",
+                    "value": "Tajawal",
+                    "key": "5e19d6b4-f18f-4937-9a9a-939bd38110e9"
+                },
+                {
+                    "label": "Cairo",
+                    "value": "Cairo",
+                    "key": "6105cd23-a8a4-4be2-b0d8-bcf04fed0206"
+                },
+                {
+                    "label": "IBM Plex Sans Arabic",
+                    "value": "IBM Plex Sans Arabic",
+                    "key": "d4fe0d45-f563-4c3d-84c2-e9c3e0b99ede"
+                }
+            ],
+            "source": "Manual",
+            "multichoice": false,
+            "searchable": true,
+            "required": true
+        },
+        {
+            "id": "heading_font_weight",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": "وزن العناوين",
+            "description": "سماكة خط العناوين",
+            "labelHTML": "",
+            "icon": "sicon-keyboard_arrow_down",
+            "selected": [
+                {
+                    "label": "700",
+                    "value": "700",
+                    "key": "036c0984-d02b-44da-9541-118111dd4c26"
+                }
+            ],
+            "options": [
+                {
+                    "label": "600",
+                    "value": "600",
+                    "key": "e0da8a18-2fac-461d-afaa-165eae9b13d1"
+                },
+                {
+                    "label": "700",
+                    "value": "700",
+                    "key": "036c0984-d02b-44da-9541-118111dd4c26"
+                },
+                {
+                    "label": "800",
+                    "value": "800",
+                    "key": "a20d408b-1ede-4680-8925-d2593ec779f3"
+                }
+            ],
+            "source": "Manual",
+            "multichoice": false,
+            "searchable": true,
+            "required": true
+        },
+        {
+            "id": "font_size_base",
+            "type": "number",
+            "format": "float",
+            "inputType": "number",
+            "label": "حجم الخط الأساسي",
+            "description": "حجم الخط الأساسي للنصوص بالبكسل",
+            "labelHTML": "",
+            "placeholder": "اختر قيمة من 12 الى 24",
+            "icon": "sicon-hashtag",
+            "value": 16,
+            "required": true,
+            "step": "1",
+            "minimum": "12",
+            "maximum": "24"
+        },
+        {
+            "id": "border_radius",
+            "type": "number",
+            "format": "float",
+            "inputType": "number",
+            "label": "استدارة الزوايا",
+            "description": "درجة استدارة زوايا الأزرار والبطاقات بالبكسل",
+            "labelHTML": "",
+            "placeholder": "اختر قيمة من 0 الى 24",
+            "icon": "sicon-hashtag",
+            "value": 8,
+            "required": true,
+            "step": "1",
+            "minimum": "0",
+            "maximum": "24"
+        },
+        {
+            "id": "brand_logo",
+            "type": "string",
+            "format": "image",
+            "label": "شعار المتجر",
+            "description": "شعار المتجر",
+            "labelHTML": "",
+            "placeholder": "e.g. https://hostname.com/image.png",
+            "icon": "sicon-image",
+            "value": "",
+            "required": false
+        },
+        {
+            "id": "show_sadu_pattern",
+            "type": "boolean",
+            "format": "switch",
+            "label": "نمط السدو",
+            "description": "إظهار نقشة السدو كزخرفة في المتجر",
+            "labelHTML": "",
+            "icon": "sicon-toggle-off",
+            "value": true,
+            "selected": true,
+            "required": false
+        },
+        {
+            "id": "show_announcement_bar",
+            "type": "boolean",
+            "format": "switch",
+            "label": "شريط الإعلانات",
+            "description": "إظهار شريط الإعلانات أعلى المتجر",
+            "labelHTML": "",
+            "icon": "sicon-toggle-off",
+            "value": true,
+            "selected": true,
+            "required": false
+        },
+        {
+            "id": "announcement_text",
+            "type": "string",
+            "format": "text",
+            "label": "نص الإعلان",
+            "description": "",
+            "labelHTML": "",
+            "placeholder": "Placeholder text ..",
+            "icon": "sicon-format-text-alt",
+            "value": "شحن مجاني على الطلبات فوق مبلغ",
+            "multilanguage": false,
+            "required": false,
+            "minLength": 6,
+            "maxLength": 30
         }
     ],
     "components": [
