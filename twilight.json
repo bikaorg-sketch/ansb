@@ -40,6 +40,15 @@
     ],
     "settings": [
         {
+            "id": "title",
+            "type": "static",
+            "format": "title",
+            "label": "Title",
+            "value": "الفخيم",
+            "variant": "h1",
+            "icon": "sicon-format-text"
+        },
+        {
             "id": "product_card_layout",
             "type": "items",
             "format": "dropdown-list",
@@ -68,7 +77,8 @@
                 }
             ],
             "searchable": true,
-            "multichoice": true
+            "multichoice": true,
+            "public": true
         },
         {
             "id": "product_card_img_ratio",
@@ -84,6 +94,11 @@
                     "label": "حسب شكل الصورة",
                     "value": "auto",
                     "key": "product-card-img-ratio-auto"
+                },
+                {
+                    "label": "مستطيلة أفقية (4:3)",
+                    "value": "landscape",
+                    "key": "product-card-img-ratio-landscape"
                 }
             ],
             "options": [
@@ -111,11 +126,6 @@
         },
         {
             "type": "static",
-            "id": "static-line0",
-            "format": "line"
-        },
-        {
-            "type": "static",
             "format": "title",
             "id": "static-label2",
             "value": "<div class='rounded-lg' style='background-color: #21636d; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 15px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'> خيارات رأس الصفحة</h6></div>",
@@ -135,9 +145,9 @@
             "required": true,
             "selected": [
                 {
-                    "label": "الافتراضي (Default)",
-                    "value": "default",
-                    "key": "header-layout-default"
+                    "label": "المبسّط (Lite)",
+                    "value": "lite",
+                    "key": "header-layout-lite"
                 }
             ],
             "options": [
@@ -154,7 +164,10 @@
             ],
             "groups": [
                 "header"
-            ]
+            ],
+            "searchable": true,
+            "multichoice": true,
+            "labelHTML": ""
         },
         {
             "type": "boolean",
@@ -353,13 +366,6 @@
             "format": "line"
         },
         {
-            "type": "static",
-            "format": "title",
-            "id": "static-label6",
-            "value": "<div class='rounded-lg' style='background-color: #21636d; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 15px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'> خيارات صفحة المنتج</h6></div>",
-            "variant": "h6"
-        },
-        {
             "type": "boolean",
             "icon": "sicon-toggle-off",
             "label": "إظهار مسار التنقل في صفحة المنتج",
@@ -369,6 +375,13 @@
             "required": false,
             "value": true,
             "selected": true
+        },
+        {
+            "type": "static",
+            "format": "title",
+            "id": "static-label6",
+            "value": "<div class='rounded-lg' style='background-color: #21636d; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 15px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'> خيارات صفحة المنتج</h6></div>",
+            "variant": "h6"
         },
         {
             "type": "boolean",
@@ -476,6 +489,123 @@
             "required": false,
             "value": false,
             "selected": true
+        },
+        {
+            "id": "description",
+            "type": "static",
+            "format": "description",
+            "label": "Description",
+            "value": "",
+            "variant": "h1",
+            "icon": "sicon-format-size"
+        },
+        {
+            "id": "primary_color",
+            "type": "string",
+            "format": "color",
+            "inputType": "color",
+            "label": "اللون الاساسي",
+            "description": "اللون الرئيسي لهوية متجر تقاليد",
+            "labelHTML": "",
+            "icon": "sicon-format-fill",
+            "value": "#30251f",
+            "required": false
+        },
+        {
+            "id": "secondary_color",
+            "type": "string",
+            "format": "color",
+            "inputType": "color",
+            "label": "اللون الثانوي",
+            "description": "اللون الذهبي الترابي للعناصر الثانوية",
+            "labelHTML": "",
+            "icon": "sicon-format-fill",
+            "value": "#b69a73",
+            "required": false
+        },
+        {
+            "id": "background_color",
+            "type": "string",
+            "format": "color",
+            "inputType": "color",
+            "label": "لون خلفية المتجر",
+            "description": "لون خلفية المتجر",
+            "labelHTML": "",
+            "icon": "sicon-format-fill",
+            "value": "#faf8f4",
+            "required": false
+        },
+        {
+            "id": "text_color",
+            "type": "string",
+            "format": "color",
+            "inputType": "color",
+            "label": "لون النصوص",
+            "description": "لون النصوص الأساسية والعناوين",
+            "labelHTML": "",
+            "icon": "sicon-format-fill",
+            "value": "#30251f",
+            "required": false
+        },
+        {
+            "id": "text_muted_color",
+            "type": "string",
+            "format": "color",
+            "inputType": "color",
+            "label": "لون النص الفرعي",
+            "description": "لون الوصف والنصوص الثانوية",
+            "labelHTML": "",
+            "icon": "sicon-format-fill",
+            "value": "#7a6a5e",
+            "required": false
+        },
+        {
+            "id": "border_color",
+            "type": "string",
+            "format": "color",
+            "inputType": "color",
+            "label": "لون الحدود",
+            "description": "لون الحدود والفواصل",
+            "labelHTML": "",
+            "icon": "sicon-format-fill",
+            "value": "#e6dfd3",
+            "required": false
+        },
+        {
+            "id": "button_text_color",
+            "type": "string",
+            "format": "color",
+            "inputType": "color",
+            "label": "لون نص الأزرار",
+            "description": "لون النص داخل الأزرار",
+            "labelHTML": "",
+            "icon": "sicon-format-fill",
+            "value": "#ffffff",
+            "required": false
+        },
+        {
+            "id": "footer_bg_color",
+            "type": "string",
+            "format": "color",
+            "inputType": "color",
+            "label": "خلفية الفوتر",
+            "description": "لون خلفية أسفل المتجر",
+            "labelHTML": "",
+            "icon": "sicon-format-fill",
+            "value": "#30251f",
+            "required": false
+        },
+        {
+            "id": "footer_text_color",
+            "type": "string",
+            "format": "color",
+            "inputType": "color",
+            "label": "نص الفوتر",
+            "description": "لون نص أسفل المتجر",
+            "labelHTML": "",
+            "icon": "sicon-format-fill",
+            "value": "#faf8f4",
+            "required": false
         }
     ],
     "components": [
