@@ -763,6 +763,18 @@
             "required": false,
             "minLength": 6,
             "maxLength": 30
+        },
+        {
+            "id": "brand_logo_light",
+            "type": "string",
+            "format": "image",
+            "label": "شعار تقاليد للخلفية الداكنة",
+            "description": "نسخة فاتحة من الشعار تظهر في الفوتر",
+            "labelHTML": "",
+            "placeholder": "e.g. https://hostname.com/image.png",
+            "icon": "sicon-image",
+            "value": "",
+            "required": false
         }
     ],
     "components": [
