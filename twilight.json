@@ -684,7 +684,7 @@
         {
             "id": "font_size_base",
             "type": "number",
-            "format": "float",
+            "format": "integer",
             "inputType": "number",
             "label": "حجم الخط الأساسي",
             "description": "حجم الخط الأساسي للنصوص بالبكسل",
@@ -700,7 +700,7 @@
         {
             "id": "border_radius",
             "type": "number",
-            "format": "float",
+            "format": "integer",
             "inputType": "number",
             "label": "استدارة الزوايا",
             "description": "درجة استدارة زوايا الأزرار والبطاقات بالبكسل",

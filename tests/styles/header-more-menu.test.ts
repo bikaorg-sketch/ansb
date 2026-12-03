@@ -137,11 +137,12 @@ describe('default layout dropdown panels', () => {
     // Moved back inside the window by HeaderMainMenu.tsx when it would cross the edge.
     expect(decl(first, 'translate')).toBe('var(--panel-shift, 0) 0');
 
-    // Nested panels keep the base panel's full radius.
+    // Nested panels keep the base panel's full radius: the `--s-radius` token,
+    // which the `border_radius` setting sets.
     const [nested] = rulesMatching(css, new RegExp(`__mainmenu ${sub} ${sub}$`));
     expect(decl(nested, 'border-top-left-radius')).toBeUndefined();
     const panels = rulesMatching(css, new RegExp(`__mainmenu ${sub}$`));
-    expect(panels.some((rule) => decl(rule, 'border-radius') === '16px')).toBe(true);
+    expect(panels.some((rule) => decl(rule, 'border-radius') === 'var(--s-radius)')).toBe(true);
   });
 
   it('lays a mega panel out as four product columns', async () => {

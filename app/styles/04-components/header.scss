@@ -17,7 +17,7 @@
 /* Inside the Salla app the page runs edge to edge, under the status bar. The
    header's first row is a strip as tall as the app's top inset
    (`mobile::ui.safearea`, written to `--app-safe-area-top` by the engine), in
-   the header's white, so the header is the inset plus its own height and its
+   the header's own background, so the header is the inset plus its own height and its
    content starts below the status bar. It stays stuck to the top (the header is
    `display: contents`, so its containing block is the whole page column), so the
    page never shows behind the status bar while it scrolls; the pinned bar, the
@@ -25,7 +25,8 @@
    (`top: var(--app-safe-area-top)`). 0px tall in a browser. Above the pinned bar
    (z-40), below the drawers and sheets (z-200 and up). */
 .site-header__safe-area {
-  @apply sticky top-0 z-[45] bg-white;
+  @apply sticky top-0 z-[45];
+  background-color: var(--background-color);
   height: var(--app-safe-area-top, 0px);
 }
 
@@ -38,7 +39,8 @@
 /* Row 1 — action bar. The ad above it and the intro row below it scroll away
    normally. Once the page is scrolled past the top, `is-scrolled` (set from
    Header.tsx) pins the bar with `position: fixed` and shrinks it into a solid,
-   shorter bar — height / background / shadow all transition.
+   shorter bar — height / background / shadow all transition. Its background is
+   the page color (`background_color`), so unpinned it blends into the page.
 
    `.site-header__bar-outer` reserves the bar's un-scrolled height in the flow,
    so when the bar switches to `fixed` (and leaves the flow) the content below
@@ -55,7 +57,9 @@
     box-shadow 0.25s ease;
 
   &.is-scrolled {
-    @apply fixed inset-x-0 bg-white border-gray-100 shadow-sm;
+    @apply fixed inset-x-0 shadow-sm;
+    background-color: var(--background-color);
+    border-color: var(--border-color);
     /* below the status bar inside the Salla app; 0 in a browser */
     top: var(--app-safe-area-top, 0px);
   }
@@ -323,11 +327,13 @@
 }
 
 .site-header__intro-title {
-  @apply text-lg font-semibold text-gray-900;
+  @apply text-lg font-semibold;
+  color: var(--text-color);
 }
 
 .site-header__intro-text {
-  @apply max-w-xl text-base leading-6 text-gray-500;
+  @apply max-w-xl text-base leading-6;
+  color: var(--text-muted-color);
 }
 
 /* Loaded height, reserved from SSR: the social skeleton is 40px and the element is
@@ -704,7 +710,9 @@
 
 /* --- top bar ----------------------------------------------------------- */
 .site-header__topnav {
-  @apply hidden border-b border-gray-100 bg-white text-xs text-gray-500 lg:block;
+  @apply hidden border-b text-xs text-gray-500 lg:block;
+  background-color: var(--background-color);
+  border-color: var(--border-color);
 }
 
 .site-header__topnav-inner {

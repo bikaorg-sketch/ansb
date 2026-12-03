@@ -29,30 +29,39 @@ function declarations(root: Root, selector: string): Record<string, string> {
   return decls;
 }
 
-describe('footer_is_dark (body.footer-is-dark)', () => {
-  // The footer's own background/text colors for this setting moved into the
-  // Footer component itself (@salla.sa/twilight-theme-engine/layout) along
-  // with the rest of its structure -- see that package's own
-  // Footer.test.tsx for the equivalent "Raed palette, not a generic Tailwind
-  // shade" regression guard. What's left compiled here is just the one piece
-  // still theme-owned: the footer-menu item colors, which depend on the
-  // `--stacked` / `--inline` modifier classes this theme's own Footer usage
-  // adds, not something the shared component could style itself.
+describe('dark footer (.store-footer--dark)', () => {
+  // The footer's own background/text colors are the theme's `footer_bg_color` /
+  // `footer_text_color` settings, set by the Footer component itself
+  // (app/components/layout/Footer.tsx) along with the rest of its structure.
+  // What's left compiled here is just the one piece still theme-owned: the
+  // footer-menu item colors, which depend on the `--stacked` / `--inline`
+  // modifier classes this theme's own Footer usage adds. Keyed on the footer's
+  // own modifier, which the `footer_is_dark` setting or a dark `footer_bg_color`
+  // puts in the SSR'd markup -- not on the engine's `body.footer-is-dark`, which
+  // only arrives at hydration.
   it('darkens the footer menu items, not a generic Tailwind shade', async () => {
     const root = await compile('footer.scss');
 
     const stacked = declarations(
       root,
-      'body.footer-is-dark .store-footer__menu--stacked .s-menu-footer-item'
+      '.store-footer--dark .store-footer__menu--stacked .s-menu-footer-item'
     );
     expect(stacked.color).toContain('rgb(255 255 255');
 
     const inline = declarations(
       root,
-      'body.footer-is-dark .store-footer__menu--inline .s-menu-footer-item'
+      '.store-footer--dark .store-footer__menu--inline .s-menu-footer-item'
     );
     expect(inline.color).toContain('rgb(255 255 255');
     expect(inline['border-color']).toBe('rgb(255 255 255 / 0.1)');
+  });
+
+  it("lights up the copyright's store name on hover with the secondary color", async () => {
+    const root = await compile('footer.scss');
+
+    // `primary` can be as dark as the footer itself.
+    const hover = declarations(root, '.store-footer--dark .copyright-text a:hover');
+    expect(hover.color).toBe('var(--secondary-color)');
   });
 });
 

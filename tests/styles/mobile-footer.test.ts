@@ -73,20 +73,21 @@ describe('account sheet copyright strip', () => {
   });
 });
 
-describe('account sheet footer under footer_is_dark', () => {
+describe('account sheet footer under a dark footer', () => {
+  // `.store-footer--dark` is the footer's own modifier (`footer_is_dark`, or a
+  // dark `footer_bg_color`), in the SSR'd markup.
+  const sheet = '.store-footer--dark.store-footer--sheet';
+
   it("drops the dark band behind the cards and keeps the cards' text dark", async () => {
     const root = await compile('mobile-account-sheet.scss');
 
-    const [inner] = rulesFor(
-      root,
-      'body.footer-is-dark .store-footer--sheet .store-footer__inner'
-    );
+    const [inner] = rulesFor(root, `${sheet} .store-footer__inner`);
     expect(decl(inner, 'background-color')).toBe('transparent');
 
     // Sass may drop the attribute value's quotes, so match the selector loosely.
     const [white] = rulesMatching(
       root,
-      /footer-is-dark \.store-footer--sheet \.store-footer__brand \[class~=['"]?text-white/
+      /\.store-footer--dark\.store-footer--sheet \.store-footer__brand \[class~=['"]?text-white/
     );
     expect(white).toBeDefined();
     expect(decl(white, 'color')).not.toMatch(/255 255 255|#fff/i);
@@ -94,7 +95,6 @@ describe('account sheet footer under footer_is_dark', () => {
 
   it('puts the menu links and the copyright back to the light footer colours', async () => {
     const root = await compile('mobile-account-sheet.scss');
-    const sheet = 'body.footer-is-dark .store-footer--sheet';
     const gray600 = 'rgb(75 85 99';
 
     const [stacked] = rulesFor(root, `${sheet} .store-footer__menu--stacked .s-menu-footer-item`);

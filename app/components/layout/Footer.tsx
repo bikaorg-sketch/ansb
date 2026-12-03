@@ -13,6 +13,7 @@ import { Link, Image } from '@salla.sa/twilight-theme-engine/common';
 import { ImageModal } from '@salla.sa/twilight-theme-engine/modal';
 import { MadeWithSalla } from '@salla.sa/twilight-theme-engine/layout';
 import { menu } from '@salla.sa/twilight-theme-engine/api/menu';
+import { isDarkColor, themeColor } from '../../lib/themeColors';
 
 /** Salla's value-added-tax badge icon (70×70, CDN-resized) — a platform
  *  asset shared by every store, not specific to any one theme. */
@@ -347,7 +348,9 @@ export interface FooterProps {
  * Fork of the engine `Footer` -- same markup and data, except the columns layout:
  * the store's contacts get their own "Contact us" column (one row per channel)
  * instead of a lone phone / email row under the description, and the "Important
- * links" column hides when the footer menu is empty. Upgrade notes: `FORKS.md`.
+ * links" column hides when the footer menu is empty. Its colors are the theme's
+ * `footer_bg_color` / `footer_text_color` settings, not fixed ones. Upgrade
+ * notes: `FORKS.md`.
  *
  * Two layouts, chosen by the `footer_layout` theme setting:
  *  - **columns** (default): logo / description / social / trust badges, the
@@ -367,7 +370,11 @@ export function Footer({ inSheet = false }: FooterProps = {}) {
   const { t } = useTranslation();
   const year = new Date().getFullYear();
   const isCentered = theme.settings?.footer_layout === 'centered';
-  const isDark = !!theme.settings?.footer_is_dark;
+  // Dark as the `footer_is_dark` setting means it -- or on its own, when
+  // `footer_bg_color` is dark enough that its text has to be light.
+  const isDark =
+    !!theme.settings?.footer_is_dark ||
+    isDarkColor(themeColor(theme.settings?.footer_bg_color, 'footer_bg_color'));
 
   const Root = inSheet ? 'div' : 'footer';
 
@@ -375,7 +382,7 @@ export function Footer({ inSheet = false }: FooterProps = {}) {
     <Root
       className={`store-footer store-footer--${isCentered ? 'centered' : 'columns'}${
         inSheet ? ' store-footer--sheet' : ''
-      } relative mt-8 sm:mt-16 ${isDark ? 'bg-[#0E0F0F] text-white' : 'bg-[#F4F7F2] text-gray-600'}`}
+      }${isDark ? ' store-footer--dark' : ''} relative mt-8 sm:mt-16 bg-[color:var(--footer-bg-color)] text-[color:var(--footer-text-color)]`}
       suppressHydrationWarning
     >
       {!inSheet && <HookSlot name="footer:start" />}
@@ -383,7 +390,7 @@ export function Footer({ inSheet = false }: FooterProps = {}) {
       <div
         aria-label="footer"
         className={`store-footer__inner border-b py-8 lg:py-16 ${
-          isDark ? 'bg-[#1D1F1F] border-dashed border-white/10' : 'bg-transparent border-gray-200'
+          isDark ? 'bg-transparent border-dashed border-white/10' : 'bg-transparent border-gray-200'
         }`}
       >
         {isCentered ? (

@@ -15,7 +15,7 @@ import { HOME_ROUTE_ID, PRODUCT_ROUTE_ID } from '../lib/routeIds';
 import appCssUrl from '../styles/app.css?url';
 import homeCriticalCss from '../styles/critical.scss?inline';
 import productCriticalCss from '../styles/critical-product.scss?inline';
-
+import { ThemeVars } from '../components/ThemeVars';
 // Dev-only: reads the theme's local twilight.json (settings + components),
 // fills defaults, and lets you edit them live. Imported from the engine's `/dev`
 // subpath under an import.meta.env.DEV gate so it is tree-shaken from prod builds.
@@ -61,6 +61,7 @@ function RootComponent() {
           layout={ThemeLayout}
           toastMobilePosition="top-center"
         >
+          <ThemeVars />
           <Outlet />
         </TwilightProvider>
         <TanStackRouterDevtools position="bottom-right" />

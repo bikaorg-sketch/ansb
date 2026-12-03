@@ -14,9 +14,9 @@
   margin-top: 0;
 }
 
-/* `Footer` (`@salla.sa/twilight-theme-engine/layout`) owns its own structure
-   and colors (including footer_is_dark) via Tailwind classNames in the
-   component itself now -- nothing left to add there. What's left here is
+/* `Footer` (`app/components/layout/Footer.tsx`) owns its structure and colors
+   (the `footer_bg_color` / `footer_text_color` settings) via Tailwind classNames in
+   the component itself now -- nothing left to add there. What's left here is
    just the handful of pieces rendered by web components Footer has no markup
    of its own for, which it explicitly leaves to the consuming theme. */
 .store-footer {
@@ -84,15 +84,22 @@
   }
 }
 
-/* `footer_is_dark` darkens `.s-menu-footer-item`'s own border/text too -- the
-   one piece of dark-mode handling still theme-owned, since the two menu
-   variants above are. */
-body.footer-is-dark .store-footer {
-  &__menu--stacked .s-menu-footer-item {
+/* On a dark footer (`.store-footer--dark`, set by `Footer`: the `footer_is_dark`
+   setting, or a dark `footer_bg_color`) the menu items' own border/text and the
+   copyright link's primary hover go light too -- the two menu variants above and
+   the hover are theme-owned. Keyed on the footer, which is in the SSR'd markup,
+   not on the engine's `body.footer-is-dark`, which only arrives at hydration. */
+.store-footer--dark {
+  .store-footer__menu--stacked .s-menu-footer-item {
     @apply text-white;
   }
 
-  &__menu--inline .s-menu-footer-item {
+  .store-footer__menu--inline .s-menu-footer-item {
     @apply border-white/10 text-white;
+  }
+
+  /* `primary` can be as dark as the footer itself; the store name lights up instead. */
+  .copyright-text a:hover {
+    color: var(--secondary-color);
   }
 }

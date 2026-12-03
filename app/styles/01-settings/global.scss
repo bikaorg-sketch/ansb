@@ -11,10 +11,11 @@ $main-text-color: var(--main-text-color);
 
 // Default CSS custom properties (can be overridden by consuming theme)
 :root {
-  // The theme's one corner radius, read from `borderRadius.DEFAULT` in
-  // tailwind.config.cjs (Tailwind's `rounded`). Twilight web components read only
-  // this token, and buttons the theme can't class (Apple Pay, buy now) use it too.
-  --s-radius: theme('borderRadius.DEFAULT');
+  // The theme's one corner radius, which Tailwind's `rounded` reads back
+  // (`borderRadius.DEFAULT` in tailwind.config.cjs) and `ThemeVars` sets from the
+  // `border_radius` setting. Twilight web components read only this token, and
+  // buttons the theme can't class (Apple Pay, buy now) use it too.
+  --s-radius: 16px;
   --infinte-color: #c9c9c9;
   --main-text-color: #231f1e;
   --main-text-color-dark: #2b2d34;

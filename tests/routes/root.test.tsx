@@ -17,6 +17,10 @@ vi.mock('@tanstack/react-router-devtools', () => ({ TanStackRouterDevtools: () =
 vi.mock('@salla.sa/twilight-theme-engine', () => ({
   TwilightProvider: ({ children }: { children?: unknown }) => children,
 }));
+// `ThemeVars` reads the settings through it, under the provider above.
+vi.mock('@salla.sa/twilight-theme-engine/hooks/useTheme', () => ({
+  useTheme: () => ({ settings: {} }),
+}));
 vi.mock('@salla.sa/twilight-theme-engine/tanstack', () => ({
   createTwilightRootRoute: () => (options: unknown) => options,
   getTwilightContext: () => ({ locale: 'ar', dir: 'rtl' }),
@@ -45,5 +49,15 @@ describe('root head', () => {
       [HOME_ROUTE_ID]: '.home{color:red}',
       [PRODUCT_ROUTE_ID]: '.pdp{color:blue}',
     });
+  });
+
+  it("writes the theme's tokens into the server HTML, so the first paint is already the theme's", async () => {
+    const { Route } = await import('../../app/routes/__root');
+    const Shell = (Route as unknown as { shellComponent: ComponentType }).shellComponent;
+
+    const html = renderToString(<Shell />);
+
+    expect(html).toContain('--color-primary: #30251F !important;');
+    expect(html).toContain('--footer-bg-color: #30251F;');
   });
 });

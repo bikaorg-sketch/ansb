@@ -62,7 +62,9 @@ module.exports = {
         large: '22px',
         big: '40px',
         tiny: '3px',
-        DEFAULT: '16px',
+        // The `--s-radius` token (01-settings/global.scss), so `rounded` follows the
+        // `border_radius` setting along with the web components.
+        DEFAULT: 'var(--s-radius)',
       },
       fontSize: {
         'icon-lg': '33px',

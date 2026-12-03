@@ -216,13 +216,13 @@
   }
 }
 
-/* The sheet's footer is always light, whatever `footer_is_dark` says: its
-   cards sit in the light sheet next to the settings/contacts cards. With the
-   setting on, `Footer` paints `.store-footer__inner` dark (the band around
-   the cards), sets `color: white` on `.store-footer`, and adds `text-white`
-   to the tax / SBC labels; footer.scss turns the menu links white. All of it
-   is put back to the light footer's colours here. */
-body.footer-is-dark .store-footer--sheet {
+/* The sheet's footer is always light, whatever the page footer is: its cards sit
+   in the light sheet next to the settings/contacts cards. On a dark footer
+   (`.store-footer--dark`, see footer.scss) `Footer` sets its light text color on
+   `.store-footer` and adds `text-white` to the tax / SBC labels; footer.scss
+   turns the menu links white. All of it is put back to the light footer's
+   colours here. */
+.store-footer--dark.store-footer--sheet {
   @apply text-gray-600;
 
   .store-footer__inner {

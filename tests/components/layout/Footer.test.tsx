@@ -123,4 +123,38 @@ describe('Footer', () => {
     renderFooter();
     expect(screen.getByTestId('contacts-row')).toBeTruthy();
   });
+
+  // The colors are the `footer_bg_color` / `footer_text_color` settings, read
+  // through the custom properties `ThemeVars` writes.
+  const footerClass = () => document.querySelector('.store-footer')?.className ?? '';
+
+  it('paints itself from the footer color settings, not fixed colors', () => {
+    renderFooter();
+
+    expect(footerClass()).toContain('bg-[color:var(--footer-bg-color)]');
+    expect(footerClass()).toContain('text-[color:var(--footer-text-color)]');
+  });
+
+  it('is dark when its background is, `footer_is_dark` off', () => {
+    state.theme = { settings: { footer_bg_color: '#30251F' } };
+    renderFooter();
+
+    expect(footerClass()).toContain('store-footer--dark');
+    expect(screen.getByText('Important links').className).toContain('text-white');
+  });
+
+  it('is light on a light background', () => {
+    state.theme = { settings: { footer_bg_color: '#F4F7F2' } };
+    renderFooter();
+
+    expect(footerClass()).not.toContain('store-footer--dark');
+    expect(screen.getByText('Important links').className).toContain('text-gray-900');
+  });
+
+  it('stays dark on a light background while `footer_is_dark` is on', () => {
+    state.theme = { settings: { footer_bg_color: '#F4F7F2', footer_is_dark: true } };
+    renderFooter();
+
+    expect(footerClass()).toContain('store-footer--dark');
+  });
 });
