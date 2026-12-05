@@ -14,6 +14,7 @@ import { ImageModal } from '@salla.sa/twilight-theme-engine/modal';
 import { MadeWithSalla } from '@salla.sa/twilight-theme-engine/layout';
 import { menu } from '@salla.sa/twilight-theme-engine/api/menu';
 import { isDarkColor, themeColor } from '../../lib/themeColors';
+import { settingImage } from '../../lib/settingImage';
 
 /** Salla's value-added-tax badge icon (70×70, CDN-resized) — a platform
  *  asset shared by every store, not specific to any one theme. */
@@ -202,15 +203,19 @@ function FooterApps({ className }: { className: string }) {
 }
 
 /** The logo link, same shape in both layouts -- only its own spacing differs. */
-function FooterLogo({ className }: { className: string }) {
-  const { store } = useTwilight();
+function FooterLogo({ className, dark }: { className: string; dark: boolean }) {
+  const { store, theme } = useTwilight();
+  const s = (theme?.settings ?? {}) as Record<string, unknown>;
+  const main = settingImage(s.brand_logo);
+  const light = settingImage(s.brand_logo_light);
+  const src = (dark ? (light ?? main) : main) ?? store.logo;
   return (
     <Link
       to="/"
       className={`store-footer__logo inline-flex items-center m-0 transition-opacity hover:opacity-75 ${className}`}
     >
       <Image
-        src={store.logo}
+        src={src}
         alt={store.name || 'Store'}
         // ~3x the box below (180x44), so the CDN copy stays sharp on 2x/3x screens.
         width={540}
@@ -284,7 +289,7 @@ function FooterContactsColumn({ inSheet, dark }: { inSheet: boolean; dark: boole
 function FooterCenteredBody({ inSheet, isDark }: { inSheet: boolean; isDark: boolean }) {
   return (
     <div className="container mx-auto flex max-w-2xl flex-col items-center gap-6 text-center">
-      <FooterLogo className="" />
+      <FooterLogo className="" dark={isDark} /> 
       <FooterDescription className="" />
       <FooterContacts className="" />
       <SallaSocial />
@@ -311,7 +316,7 @@ function FooterColumnsBody({ inSheet, isDark }: { inSheet: boolean; isDark: bool
   return (
     <div className="container grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-flow-col lg:auto-cols-fr lg:gap-16">
       <div className="store-footer__brand rtl:lg:pl-16 ltr:lg:pr-16 sm:col-span-2">
-        <FooterLogo className="mb-5" />
+        <FooterLogo className="mb-5" dark={isDark} /> 
         <FooterDescription className="max-w-sm leading-6 my-5" />
         <SallaSocial className="block mb-6" />
         <FooterTrust dark={isDark} centered={false} />

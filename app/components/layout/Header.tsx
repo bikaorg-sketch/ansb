@@ -17,6 +17,8 @@ import { HeaderMainMenu } from './HeaderMainMenu';
 import { HeaderNav } from './HeaderNav';
 import { HeaderTopnav } from './HeaderTopnav';
 import { PageAdvertisements } from './PageAdvertisements';
+import { settingImage } from '../../lib/settingImage';
+import { AnnouncementBar } from './AnnouncementBar';
 
 /** Opens the Salla search modal (the `<SallaSearch />` at the end of the header). */
 const openSearch = () => window.salla?.event?.dispatch('search::open');
@@ -120,6 +122,7 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
   const { store, theme } = useTwilight();
   const { t } = useTranslation();
   const isDefaultLayout = theme?.settings?.header_layout !== 'lite';
+  const brandLogo = settingImage((theme?.settings as Record<string, unknown> | undefined)?.brand_logo);
   const stickyEnabled = theme?.settings?.header_is_sticky !== false;
   const navHasContent = useNavHasContent();
   const [navOpenState, setNavOpenState] = useState(false);
@@ -203,6 +206,7 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
     >
       {/* The status bar's height inside the Salla app; nothing in a browser (header.scss). */}
       <div className="site-header__safe-area" aria-hidden="true" />
+      <AnnouncementBar />
       <HookSlot name="header:start" />
 
       <div className="site-header__ad">
@@ -255,7 +259,7 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
 
             <a className="site-header__brand" href={store?.url || '/'}>
               <Image
-                src={store?.logo}
+                src={brandLogo ?? store?.logo}
                 alt=""
                 priority
                 // ~3x the largest box the CSS draws it in (160x48), so the CDN copy
