@@ -12,7 +12,7 @@
    #main-content ID alone (wraps every page). */
 body:has(.profile-header) {
   #main-content {
-    @apply bg-gray-50;
+    background-color: color-mix(in srgb, var(--border-color) 35%, var(--background-color));
   }
 
   .store-footer {
@@ -87,6 +87,7 @@ body:has(.profile-header) {
        utility, silently zeroing this pill's radius/padding. Plain CSS avoids it. */
     @apply rounded-full border border-gray-200 px-4 py-2 text-sm text-gray-600 transition-colors hover:border-gray-300 hover:text-gray-900;
     background-color: white;
+    border-color: var(--border-color);
 
     &-active {
       @apply border-primary text-white hover:border-primary hover:text-white;

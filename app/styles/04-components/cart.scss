@@ -55,9 +55,10 @@
 #cart-gifting,
 .cart .shadow-default.transition-height,
 .cart #free-shipping {
-  @apply bg-gray-100 shadow-none rounded;
+  @apply shadow-none rounded border;
+  background-color: color-mix(in srgb, var(--border-color) 40%, var(--background-color));
+  border-color: var(--border-color);
 }
-
 #cart-gifting .s-gifting-widget .s-list-tile-item{
   @apply bg-transparent;
 }
@@ -69,7 +70,13 @@ salla-list-tile.s-gifting-widget .s-list-tile-item-content::before{
 /* Free-shipping progress track (engine default `bg-border-color`) — darken it so
    it reads against the now-gray card behind it. The fill stays `bg-primary`. */
 .cart #free-shipping-bar {
-  @apply bg-gray-200;
+  background-color: var(--border-color);
+}
+
+/* Cart column heading and row dividers in the theme's sand border color. */
+.cart .cart-titles,
+.cart .cart-item {
+  border-color: var(--border-color);
 }
 
 /* Coupon field — match the 16px button roundness (`.s-button-btn`), not the

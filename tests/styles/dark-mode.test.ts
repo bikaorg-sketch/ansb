@@ -66,11 +66,11 @@ describe('dark footer (.store-footer--dark)', () => {
 });
 
 describe('topnav_is_dark (body.topnav-is-dark)', () => {
-  it('darkens the header top bar like the Twig Raed .top-navbar', async () => {
+    it("darkens the header top bar in the store's primary color", async () => {
     const root = await compile('header.scss');
 
     const topnav = declarations(root, 'body.topnav-is-dark .site-header__topnav');
-    expect(topnav['background-color']).toContain('rgb(29 31 31'); // dark #1D1F1F
+    expect(topnav['background-color']).toBe('var(--color-primary)'); // Taqaleed brown
     expect(topnav.color).toContain('rgb(209 213 219'); // gray-300
   });
 

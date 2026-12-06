@@ -814,8 +814,8 @@
 
 /* `topnav_is_dark` setting: the engine adds `topnav-is-dark` to <body>. */
 body.topnav-is-dark .site-header__topnav {
-  @apply border-gray-300/10 bg-dark text-gray-300;
-
+  @apply border-gray-300/10 text-gray-300;
+  background-color: var(--color-primary);
   .site-header__topnav-menu a,
   .site-header__topnav-action,
   .site-header__topnav-contact,
