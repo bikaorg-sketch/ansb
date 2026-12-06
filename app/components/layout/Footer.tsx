@@ -380,6 +380,9 @@ export function Footer({ inSheet = false }: FooterProps = {}) {
   const isDark =
     !!theme.settings?.footer_is_dark ||
     isDarkColor(themeColor(theme.settings?.footer_bg_color, 'footer_bg_color'));
+    // Sadu strip on the top edge: on unless the `show_sadu_pattern` switch is explicitly off.
+  const showSadu =
+    !inSheet && (theme.settings as Record<string, unknown> | undefined)?.show_sadu_pattern !== false;  
 
   const Root = inSheet ? 'div' : 'footer';
 
